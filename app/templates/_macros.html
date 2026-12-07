@@ -1,0 +1,20 @@
+{% macro field(field, rows=None, help_text=None) -%}
+  <div class="mb-3">
+    {{ field.label(class_='form-label') }}
+    {% if rows %}{{ field(class_='form-control' + (' is-invalid' if field.errors else ''), rows=rows) }}{% else %}{{ field(class_='form-control' + (' is-invalid' if field.errors else '')) }}{% endif %}
+    {% if help_text %}<div class="form-text">{{ help_text }}</div>{% endif %}
+    {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+  </div>
+{%- endmacro %}
+{% macro select_field(field) -%}
+  <div class="mb-3">{{ field.label(class_='form-label') }}{{ field(class_='form-select' + (' is-invalid' if field.errors else '')) }}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>
+{%- endmacro %}
+{% macro status_badge(status) -%}
+  <span class="status-badge status-{{ status }}"><i></i>{{ status|replace('_',' ')|title }}</span>
+{%- endmacro %}
+{% macro priority_badge(priority) -%}
+  <span class="priority-badge priority-{{ priority }}"><i></i>{{ priority|title }}</span>
+{%- endmacro %}
+{% macro pagination_nav(pagination, endpoint, query) -%}
+{% if pagination.pages > 1 %}<nav aria-label="Pagination"><ul class="pagination pagination-sm justify-content-end mt-3">{% for page in pagination.iter_pages(left_edge=1,right_edge=1,left_current=1,right_current=2) %}{% if page %}<li class="page-item {{ 'active' if page == pagination.page else '' }}"><a class="page-link" href="{{ url_for(endpoint, page=page, **query) }}">{{ page }}</a></li>{% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}{% endfor %}</ul></nav>{% endif %}
+{%- endmacro %}

@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% from '_macros.html' import field %}
+{% block title %}Add staff{% endblock %}{% block section %}People / Add staff{% endblock %}
+{% block content %}<div class="back-link"><a href="{{ url_for('admin.users') }}">← Back to people</a></div><div class="page-heading"><div><div class="eyebrow">ADMINISTRATION</div><h1>Add support staff</h1><p>Create an account for a university support team member.</p></div></div><div class="content-card narrow-card"><form method="post">{{ form.hidden_tag() }}{{ field(form.name) }}{{ field(form.email) }}{{ field(form.password, help_text='Use a unique temporary password of at least 12 characters. Share it securely.') }}{{ form.submit(class_='btn btn-primary') }}</form></div>{% endblock %}

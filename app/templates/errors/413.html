@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Upload too large{% endblock %}{% block content %}<div class="error-panel"><div class="error-code">413</div><h1>That upload is too large</h1><p>Choose smaller files and try again. Each document can be up to 8 MB.</p><a class="btn btn-primary" href="{{ url_for('student.new_case') }}">Back to new request</a></div>{% endblock %}

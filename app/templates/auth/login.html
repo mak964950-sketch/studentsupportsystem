@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import field %}
+{% block title %}Sign in{% endblock %}
+{% block auth_content %}
+<div class="auth-card">
+  <div class="eyebrow">STUDENT SUPPORT PORTAL</div><h1>Welcome back</h1><p class="muted">Sign in to manage your support requests.</p>
+  <form method="post" novalidate>{{ form.hidden_tag() }}{{ field(form.email) }}{{ field(form.password) }}<div class="form-check mb-4">{{ form.remember(class_='form-check-input') }}{{ form.remember.label(class_='form-check-label') }}</div>{{ form.submit(class_='btn btn-primary w-100 btn-lg') }}</form>
+  <div class="auth-divider"><span>New to Northbridge support?</span></div><a href="{{ url_for('auth.register') }}" class="btn btn-outline-secondary w-100">Create a student account</a>
+  <div class="auth-help">Staff and administrators sign in with their university account.</div>
+</div>
+{% endblock %}
